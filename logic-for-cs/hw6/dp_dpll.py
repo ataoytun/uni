@@ -274,15 +274,15 @@ def solve(numbered, next_number, chosen, steps):
     steps.append(f"Split on {lit}, first problem: add ({next_number}) {show_clause([lit])}.")
     satisfiable, result = solve(numbered + [[str(next_number), [lit]]], next_number + 1, chosen, steps)
     if satisfiable:
-        steps.append("Answer for this problem: satisfiable. The second problem is not needed.")
+        steps.append(f"Split on {lit}, first problem: satisfiable. The second problem is not needed.")
         return True, result
-    steps.append("Answer for this problem: unsatisfiable.")
+    steps.append(f"Split on {lit}, first problem: unsatisfiable.")
     steps.append(f"Split on {lit}, second problem: add ({next_number}) {show_clause([complement(lit)])}.")
     satisfiable, result = solve(numbered + [[str(next_number), [complement(lit)]]], next_number + 1, chosen, steps)
     if satisfiable:
-        steps.append("Answer for this problem: satisfiable.")
+        steps.append(f"Split on {lit}, second problem: satisfiable.")
     else:
-        steps.append("Answer for this problem: unsatisfiable.")
+        steps.append(f"Split on {lit}, second problem: unsatisfiable.")
     return satisfiable, result
 
 
